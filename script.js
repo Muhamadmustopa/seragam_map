@@ -116,8 +116,8 @@ function terapkanStok(data) {
 /* ---------------------------------------------------------------------
    4. FOTO LATAR
    --------------------------------------------------------------------- */
-function pasangFoto() {
-  const daftarFile = ["seragam.png", "seragam.jpg", "seragam.jpeg", "seragam.webp"];
+const daftarFile = ["png", "jpg", "jpeg", "webp"]
+  .map((ext) => CONFIG.foto.folder + CONFIG.foto.nama + "." + ext);
 
   el.ghost.style.setProperty("--foto-op", CONFIG.foto.opacity);
   el.ghost.style.setProperty("--foto-hover", CONFIG.foto.opacityHover);
