@@ -21,12 +21,13 @@ const CONFIG = {
   // Panjang bar penuh (hanya untuk tampilan)
   stokMaksBar: 30,
 
-  // Foto latar: simpan sebagai seragam.png / .jpg / .jpeg / .webp
-  foto: {
-    mode: "latar",     // "latar" = memenuhi container | "objek" = pojok kanan bawah
-    opacity: 0.18,     // 0 = hilang, 1 = penuh (disarankan 0.12 - 0.25)
-    opacityHover: 0.28 // saat kursor masuk / form terbuka
-  },
+ foto: {
+  folder: "assets/images/",
+  nama: "seragam",       // nama file tanpa ekstensi
+  mode: "latar",         // "latar" atau "objek"
+  opacity: 0.18,         // transparan awal
+  opacityHover: 0.28     // saat kursor masuk / form terbuka
+},
 
   // Teks setelah submit. {nama} dan {ukuran} diganti otomatis.
   teks: {
