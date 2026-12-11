@@ -4,11 +4,7 @@
    ===================================================================== */
 
 const CONFIG = {
-
-  /* ---- Koneksi ke Google Sheet ------------------------------------
-     Tempel URL Apps Script (berakhiran /exec) di antara tanda kutip.
-     Kosong = mode demo (stok palsu, data tidak disimpan).            */
-  apiUrl: "",
+  apiUrl: "https://script.google.com/macros/s/AKfycbwxS9S9o4dstFmFJ4sdWBrhe3Y3J_JLPAQqMTScJAWJD5_fa8meRY1M0fE0_BQbnwQOug/exec",
 
   /* ---- Stok -------------------------------------------------------- */
   ukuran: ["M", "L", "XL", "XXL"],   // urutan kartu
@@ -39,7 +35,7 @@ const CONFIG = {
 
     // Setelah submit. {nama} dan {ukuran} diganti otomatis.
     judulSukses: "Beres, {nama}!",
-    isiSukses:   "Penukaran seragam ukuran {ukuran} sudah tercatat. Silakan ambil di ruang HRD, Senin-Jumat 09.00-16.00.",
+    isiSukses:   "Penukaran seragam ukuran {ukuran} sudah tercatat. info penukaran akan di info lebih lanjut oleh team HRDGA",
 
     pilihDept:   "Pilih departemen",
     tombolKirim: "Kirim penukaran",
