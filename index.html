@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penukaran Seragam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage" id="stage" data-step="pilih">
+  <div class="tape" aria-hidden="true"></div>
+
+  <div class="ghost" id="ghost" aria-hidden="true">
+    <!-- Placeholder. Kalau ada file seragam.png di folder yang sama, otomatis dipakai. -->
+    <svg viewBox="0 0 200 200" id="ghostSvg">
+      <path fill="currentColor" d="M70 20 40 35 8 72l28 20 19-15v103h90V77l19 15 28-20-32-37-30-15q-30 26-60 0z"/>
+      <path fill="none" stroke="#fff" stroke-width="3" d="M70 20q30 30 60 0M100 42v34"/>
+    </svg>
+  </div>
+
+  <!-- Langkah 1: pilih ukuran -->
+  <section class="step" id="stepPilih">
+    <h1>Tukar seragam kantor</h1>
+    <p class="lead">Stok terbatas dan siapa cepat dia dapat. Pilih ukuranmu sekarang.</p>
+    <div class="sizes" id="sizes" role="list"></div>
+    <p class="notice" id="notice" hidden></p>
+  </section>
+
+  <!-- Langkah 2: isi data -->
+  <section class="step" id="stepForm" hidden>
+    <button type="button" class="back" id="btnBack">Ganti ukuran</button>
+    <h2>Ukuran <span class="chip" id="chipUkuran">M</span> kamu tinggal diisi data</h2>
+    <form id="form" novalidate>
+      <label>Nama lengkap
+        <input type="text" id="nama" autocomplete="name" required>
+      </label>
+      <label>Email
+        <input type="email" id="email" autocomplete="email" placeholder="nama@perusahaan.com" required>
+      </label>
+      <label>Departemen
+        <select id="dept" required>
+          <option value="" disabled selected>Pilih departemen</option>
+          <option>ITDS</option>
+          <option>HRDGA</option>
+          <option>WAREHOUSE</option>
+          <option>SALES</option>
+          <option>PRODUCT</option>
+        </select>
+      </label>
+      <label>Alasan penukaran
+        <textarea id="alasan" rows="3" required></textarea>
+      </label>
+      <p class="error" id="error" role="alert" hidden></p>
+      <button type="submit" class="cta" id="btnKirim">Kirim penukaran</button>
+    </form>
+  </section>
+
+  <!-- Langkah 3: selesai -->
+  <section class="step" id="stepSukses" hidden>
+    <div class="done-mark" aria-hidden="true">&#10003;</div>
+    <h2 id="suksesJudul"></h2>
+    <p class="lead" id="suksesTeks"></p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
