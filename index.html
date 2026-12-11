@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penukaran Seragam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="stage" id="stage" data-step="pilih">
+  <div class="tape" aria-hidden="true"></div>
+
+  <!-- Foto latar. Foto diatur di js/config.js. Kaos SVG ini hanya cadangan kalau foto tidak ditemukan. -->
+  <div class="ghost" id="ghost" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <path fill="currentColor" d="M70 20 40 35 8 72l28 20 19-15v103h90V77l19 15 28-20-32-37-30-15q-30 26-60 0z"/>
+      <path fill="none" stroke="#fff" stroke-width="3" d="M70 20q30 30 60 0M100 42v34"/>
+    </svg>
+  </div>
+
+  <!-- Langkah 1: pilih ukuran -->
+  <section class="step" id="stepPilih">
+    <h1 id="judul"></h1>
+    <p class="lead" id="subjudul"></p>
+    <div class="sizes" id="sizes" role="list"></div>
+    <p class="notice" id="notice" hidden></p>
+  </section>
+
+  <!-- Langkah 2: isi data -->
+  <section class="step" id="stepForm" hidden>
+    <button type="button" class="back" id="btnBack">Ganti ukuran</button>
+    <h2>Ukuran <span class="chip" id="chipUkuran"></span>, tinggal isi data</h2>
+    <form id="form" novalidate>
+      <label>Nama lengkap
+        <input type="text" id="nama" autocomplete="name" required>
+      </label>
+      <label>Email
+        <input type="email" id="email" autocomplete="email" placeholder="nama@perusahaan.com" required>
+      </label>
+      <label>Departemen
+        <select id="dept" required></select>
+      </label>
+      <label>Alasan penukaran
+        <textarea id="alasan" rows="3" required></textarea>
+      </label>
+      <p class="error" id="error" role="alert" hidden></p>
+      <button type="submit" class="cta" id="btnKirim"></button>
+    </form>
+  </section>
+
+  <!-- Langkah 3: selesai -->
+  <section class="step" id="stepSukses" hidden>
+    <div class="done-mark" aria-hidden="true">&#10003;</div>
+    <h2 id="suksesJudul"></h2>
+    <p class="lead" id="suksesTeks"></p>
+  </section>
+</main>
+
+<!-- Urutan file JS jangan diubah -->
+<script src="js/config.js"></script>
+<script src="js/dasar.js"></script>
+<script src="js/foto.js"></script>
+<script src="js/tampilan.js"></script>
+<script src="js/server.js"></script>
+<script src="js/form.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
