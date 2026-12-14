@@ -19,11 +19,11 @@ const CONFIG = {
      opacity      : 0 = hilang, 1 = penuh (disarankan 0.12 - 0.25)
      opacityHover : saat kursor masuk / form terbuka                    */
   foto: {
-    file: "assets/images/seragam.png",
-    mode: "latar",
-    opacity: 0.18,
-    opacityHover: 0.28
-  },
+  file: "asset/denim.png",
+  mode: "latar",
+  opacity: 0.18,
+  opacityHover: 0.28
+},
 
   /* ---- Teks -------------------------------------------------------- */
   teks: {
