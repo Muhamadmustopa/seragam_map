@@ -5,8 +5,10 @@
 el.btnBack.addEventListener("click", () => tampilkanLangkah("pilih"));
 el.form.addEventListener("submit", onSubmit);
 
+muatCache();
 isiTeksAwal();
-pasangFoto();
 renderUkuran();
+if (!state.siap) tampilLoading(CONFIG.teks.tungguSub);
 ambilStok();
+pasangFoto();
 setInterval(ambilStok, CONFIG.pollMs);
