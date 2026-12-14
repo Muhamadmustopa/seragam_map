@@ -609,4 +609,8 @@ textarea:focus {
   .size {
     width: calc(50% - 7px);
   }
+/* Pastikan elemen yang disembunyikan benar-benar hilang */
+[hidden] {
+  display: none !important;
+}
 }
