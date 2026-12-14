@@ -1,12 +1,11 @@
-/* =====================================================================
-   dasar.js - elemen halaman, state, dan fungsi bantu
-   (Biasanya tidak perlu diubah)
-   ===================================================================== */
 
 const $ = (id) => document.getElementById(id);
 
 const el = {
   stage:       $("stage"),
+  loading:     $("loading"),
+  loadingJudul:$("loadingJudul"),
+  loadingSub:  $("loadingSub"),
   ghost:       $("ghost"),
   judul:       $("judul"),
   subjudul:    $("subjudul"),
@@ -31,6 +30,7 @@ const el = {
 const state = {
   stok: { M: 0, L: 0, XL: 0, XXL: 0 },
   buka: true,
+  siap: false,      // true setelah stok diketahui (dari server atau cache)
   dipilih: null,
   sedangKirim: false
 };
@@ -60,7 +60,31 @@ function semuaHabis() {
   return CONFIG.ukuran.every((u) => sisaStok(u) <= 0);
 }
 
+// Cache di browser: stok terakhir langsung tampil saat halaman dibuka lagi
+const CACHE_KEY = "seragam_stok_v1";
+
+function muatCache() {
+  if (modeDemo) return;
+  try {
+    const c = JSON.parse(localStorage.getItem(CACHE_KEY));
+    if (c && c.stok) {
+      state.stok = c.stok;
+      state.buka = c.buka;
+      state.siap = true;
+    }
+  } catch (err) { /* abaikan */ }
+}
+
+function simpanCache() {
+  if (modeDemo) return;
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ stok: state.stok, buka: state.buka }));
+  } catch (err) { /* abaikan */ }
+}
+
 function terapkanStok(data) {
   state.stok = data.stok;
   state.buka = data.buka;
+  state.siap = true;
+  simpanCache();
 }
