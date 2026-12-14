@@ -5,6 +5,7 @@ const CONFIG = {
   /* ---- Stok -------------------------------------------------------- */
   ukuran: ["M", "L", "XL", "XXL"],   // urutan kartu
   pollMs: 12000,                     // cek stok otomatis (milidetik)
+  tampilSisa: false,                 // true = tampilkan "Sisa N" + bar | false = sembunyikan
   stokTipis: 3,                      // sisa <= angka ini: bar berwarna oranye
   stokMaksBar: 30,                   // stok yang dianggap "bar penuh" (tampilan saja)
   demoStok: { M: 20, L: 12, XL: 2, XXL: 0 },  // stok contoh untuk mode demo
