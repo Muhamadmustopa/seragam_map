@@ -35,7 +35,7 @@ const CONFIG = {
     isiSukses:   "Pengajuan anda telah tersubmit, informasi lebih lanjut akan di hubungi oleh Dept HRDGA untuk proses penukaran. Terima kasih",
 
     pilihDept:   "Pilih departemen",
-    tombolKirim: "Kirim penukaran",
+    tombolKirim: "Submit",
     mengirim:    "Mengirim...",
 
     tutup:      "Penukaran seragam sedang ditutup.",
