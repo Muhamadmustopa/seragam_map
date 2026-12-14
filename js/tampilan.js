@@ -97,32 +97,40 @@ function buatKartuUkuran(ukuran) {
   const sisa = sisaStok(ukuran);
   const tipis = sisa > 0 && sisa <= CONFIG.stokTipis;
 
-  const tombol = buatElemen("button", "size" + (tipis ? " tipis" : ""));
+  const tombol = buatElemen("button", "size" + (CONFIG.tampilSisa && tipis ? " tipis" : ""));
   tombol.type = "button";
   tombol.disabled = sisa <= 0 || !state.buka;
   tombol.setAttribute("role", "listitem");
+  tombol.append(buatElemen("span", "huruf", ukuran));
 
-  const huruf = buatElemen("span", "huruf", ukuran);
-  const info  = buatElemen("span", "sisa", sisa <= 0 ? "Habis" : "Sisa " + sisa);
+  if (CONFIG.tampilSisa) {
+    // Mode lengkap: sisa stok + bar
+    tombol.append(buatElemen("span", "sisa", sisa <= 0 ? "Habis" : "Sisa " + sisa));
+    const bar = buatElemen("span", "bar");
+    const isi = buatElemen("i");
+    isi.style.width = Math.min(100, (sisa / CONFIG.stokMaksBar) * 100) + "%";
+    bar.appendChild(isi);
+    tombol.append(bar);
+  } else {
+    // Mode sembunyi: jumlah tidak terlihat, hanya "Habis" kalau kosong
+    tombol.classList.add("ringkas");
+    if (sisa <= 0) tombol.append(buatElemen("span", "sisa", "Habis"));
+  }
 
-  const bar = buatElemen("span", "bar");
-  const isi = buatElemen("i");
-  isi.style.width = Math.min(100, (sisa / CONFIG.stokMaksBar) * 100) + "%";
-  bar.appendChild(isi);
-
-  tombol.append(huruf, info, bar);
   tombol.addEventListener("click", () => pilihUkuran(ukuran));
   return tombol;
 }
 
 // Kartu sementara selagi stok belum diketahui
 function buatKartuMemuat(ukuran) {
-  const tombol = buatElemen("button", "size memuat");
+  const tombol = buatElemen("button", "size memuat" + (CONFIG.tampilSisa ? "" : " ringkas"));
   tombol.type = "button";
   tombol.disabled = true;
   tombol.setAttribute("role", "listitem");
-  const bar = buatElemen("span", "bar");
-  tombol.append(buatElemen("span", "huruf", ukuran), buatElemen("span", "sisa", CONFIG.teks.memuat), bar);
+  tombol.append(buatElemen("span", "huruf", ukuran));
+  if (CONFIG.tampilSisa) {
+    tombol.append(buatElemen("span", "sisa", CONFIG.teks.memuat), buatElemen("span", "bar"));
+  }
   return tombol;
 }
 
