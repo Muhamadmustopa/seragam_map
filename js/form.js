@@ -30,6 +30,8 @@ function aturTombolKirim(sedangKirim) {
   state.sedangKirim = sedangKirim;
   el.btnKirim.disabled = sedangKirim;
   el.btnKirim.textContent = sedangKirim ? CONFIG.teks.mengirim : CONFIG.teks.tombolKirim;
+  if (sedangKirim) tampilLoading(CONFIG.teks.menyimpanSub);
+  else sembunyiLoading();
 }
 
 function tampilkanSukses(data) {
