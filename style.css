@@ -616,3 +616,16 @@ textarea:focus {
   display: none !important;
 }
 }
+/* BAR ATAS (polos, warna biru) - ganti warna lewat --bar */
+:root {
+  --bar: #2563eb;
+}
+
+.tape {
+  height: 14px;
+  background: var(--bar);
+}
+
+.loading {
+  inset: 14px 0 0 0;
+}
