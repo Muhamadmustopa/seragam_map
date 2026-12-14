@@ -23,6 +23,26 @@ function tampilkanLangkah(nama) {
   el.stepSukses.hidden = nama !== "sukses";
 }
 
+// ---- Layar tunggu (kura-kura) ----
+let timerLoading = null;
+
+function tampilLoading(sub) {
+  clearTimeout(timerLoading);
+  el.loadingJudul.textContent = CONFIG.teks.tunggu;
+  el.loadingSub.textContent = sub || "";
+  el.loading.classList.remove("keluar");
+  el.loading.hidden = false;
+}
+
+function sembunyiLoading() {
+  if (el.loading.hidden) return;
+  el.loading.classList.add("keluar");
+  timerLoading = setTimeout(() => {
+    el.loading.hidden = true;
+    el.loading.classList.remove("keluar");
+  }, 250);
+}
+
 function tampilNotice(teks) {
   el.notice.textContent = teks;
   el.notice.hidden = false;
@@ -55,7 +75,23 @@ function buatKartuUkuran(ukuran) {
   return tombol;
 }
 
+// Kartu sementara selagi stok belum diketahui
+function buatKartuMemuat(ukuran) {
+  const tombol = buatElemen("button", "size memuat");
+  tombol.type = "button";
+  tombol.disabled = true;
+  tombol.setAttribute("role", "listitem");
+  const bar = buatElemen("span", "bar");
+  tombol.append(buatElemen("span", "huruf", ukuran), buatElemen("span", "sisa", CONFIG.teks.memuat), bar);
+  return tombol;
+}
+
 function renderUkuran() {
+  if (!state.siap) {
+    el.sizes.replaceChildren(...CONFIG.ukuran.map(buatKartuMemuat));
+    el.notice.hidden = true;
+    return;
+  }
   el.sizes.replaceChildren(...CONFIG.ukuran.map(buatKartuUkuran));
 
   if (!state.buka)        tampilNotice(CONFIG.teks.tutup);
