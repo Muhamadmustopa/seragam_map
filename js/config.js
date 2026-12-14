@@ -1,7 +1,3 @@
-/* =====================================================================
-   config.js - SEMUA PENGATURAN ADA DI SINI
-   Hampir semua perubahan cukup dilakukan di file ini.
-   ===================================================================== */
 
 const CONFIG = {
   apiUrl: "https://script.google.com/macros/s/AKfycbwxS9S9o4dstFmFJ4sdWBrhe3Y3J_JLPAQqMTScJAWJD5_fa8meRY1M0fE0_BQbnwQOug/exec",
@@ -22,7 +18,7 @@ const CONFIG = {
      opacity      : 0 = hilang, 1 = penuh (disarankan 0.12 - 0.25)
      opacityHover : saat kursor masuk / form terbuka                    */
   foto: {
-    file: "asset/images/seragam.png",
+    file: "assets/images/seragam.png",
     mode: "latar",
     opacity: 0.18,
     opacityHover: 0.28
@@ -34,8 +30,8 @@ const CONFIG = {
     subjudul: "Stok seragam sangat terbatas. Pilih ukuranmu sekarang.",
 
     // Setelah submit. {nama} dan {ukuran} diganti otomatis.
-    judulSukses: "Beres, {nama}!",
-    isiSukses:   "Penukaran seragam ukuran {ukuran} sudah tercatat. info penukaran akan di info lebih lanjut oleh team HRDGA",
+    judulSukses: "Submitted, {nama}!",
+    isiSukses:   "Pengajuan anda telah tersubmit, informasi lebih lanjut akan di hubungi oleh Dept HRDGA untuk proses penukaran. Terima kasih",
 
     pilihDept:   "Pilih departemen",
     tombolKirim: "Kirim penukaran",
@@ -46,6 +42,13 @@ const CONFIG = {
     lengkapi:   "Lengkapi semua kolom dulu.",
     emailSalah: "Format email belum benar.",
     gagal:      "Gagal mengirim. Coba lagi.",
-    koneksi:    "Koneksi bermasalah. Coba kirim lagi."
+    koneksi:    "Koneksi bermasalah. Coba kirim lagi.",
+    memuat:     "Memuat...",
+
+    // Layar tunggu (kura-kura)
+    tunggu:       "Please wait",
+    tungguSub:    "Sedang memuat",
+    menyimpanSub: "Data kamu sedang disimpan",
+    gagalMuat:  "Stok belum bisa dimuat, mencoba lagi..."
   }
 };
