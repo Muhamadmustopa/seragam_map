@@ -403,3 +403,139 @@ textarea:focus {
     transition: none !important;
   }
 }
+
+/* ---------------------------------------------------------------------
+   10. KARTU "MEMUAT" (selagi stok belum diketahui)
+   --------------------------------------------------------------------- */
+.size.memuat:disabled {
+  cursor: progress;
+  opacity: 1;
+  background: rgba(255, 255, 255, .5);
+}
+
+.size.memuat .sisa {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.size.memuat .bar {
+  background: linear-gradient(90deg, var(--line) 30%, rgba(18, 36, 58, .32) 50%, var(--line) 70%);
+  background-size: 200% 100%;
+  animation: kilau 1.2s linear infinite;
+}
+
+@keyframes kilau {
+  to { background-position: -200% 0; }
+}
+
+/* ---------------------------------------------------------------------
+   11. LAYAR TUNGGU (kura-kura berjalan)
+   --------------------------------------------------------------------- */
+.loading {
+  position: absolute;
+  inset: 30px 0 0 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: rgba(240, 244, 248, .93);
+  backdrop-filter: blur(8px);
+  animation: muncul .3s ease;
+}
+
+.loading[hidden] {
+  display: none;
+}
+
+.loading.keluar {
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+@keyframes muncul {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.kura {
+  width: 150px;
+  height: auto;
+  overflow: visible;
+  animation: goyang .8s ease-in-out infinite;
+}
+
+.kura .cangkang { fill: var(--ink); }
+.kura .corak    { fill: none; stroke: var(--tape); stroke-width: 3; stroke-linecap: round; }
+.kura .badan,
+.kura .kepala,
+.kura .leher,
+.kura .ekor,
+.kura .kaki     { fill: var(--ink-soft); }
+.kura .mata     { fill: #fff; }
+.kura .pupil    { fill: var(--ink); }
+
+/* Kaki depan-belakang bergantian mengayun */
+.kura .kaki {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: langkah .8s ease-in-out infinite;
+}
+
+.kura .kaki.b {
+  animation-direction: reverse;
+  opacity: .8;
+}
+
+@keyframes langkah {
+  0%, 100% { transform: rotate(-28deg); }
+  50%      { transform: rotate(28deg); }
+}
+
+@keyframes goyang {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+
+/* Tanah bergerak ke kiri, jadi kura-kura terlihat berjalan ke kanan */
+.tanah {
+  width: 220px;
+  height: 3px;
+  margin-top: -10px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 14px, transparent 14px 30px);
+  border-radius: 3px;
+  opacity: .55;
+  animation: jalan 1s linear infinite;
+}
+
+@keyframes jalan {
+  from { background-position: 0 0; }
+  to   { background-position: -30px 0; }
+}
+
+.loading-judul {
+  margin: 22px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.loading-sub {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+}
+
+.titik i {
+  font-style: normal;
+  animation: kedip 1.2s infinite;
+}
+.titik i:nth-child(2) { animation-delay: .2s; }
+.titik i:nth-child(3) { animation-delay: .4s; }
+
+@keyframes kedip {
+  0%, 80%, 100% { opacity: .2; }
+  40%           { opacity: 1; }
+}
