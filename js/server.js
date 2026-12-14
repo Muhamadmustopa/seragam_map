@@ -5,14 +5,19 @@
 async function ambilStok() {
   if (modeDemo) {
     terapkanStok({ stok: CONFIG.demoStok, buka: true });
-    return renderBilaDiLayarPilih();
+    renderBilaDiLayarPilih();
+    return sembunyiLoading();
   }
   try {
     const res = await fetch(CONFIG.apiUrl);
     terapkanStok(await res.json());
     renderBilaDiLayarPilih();
+    sembunyiLoading();
   } catch (err) {
-    // diabaikan, dicoba lagi di siklus berikutnya
+    if (!state.siap) {
+      tampilLoading(CONFIG.teks.gagalMuat);
+      setTimeout(ambilStok, 3000);
+    }
   }
 }
 
